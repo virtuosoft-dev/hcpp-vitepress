@@ -332,7 +332,7 @@ if ( ! class_exists( 'VitePress') ) {
          * (nodeapp's shutdown_apps still parses the old "app-domain" naming, so
          * apps named "vitepress | domain" would otherwise be left behind.)
          */
-        public function v_delete_web_domain_backend( $args ) {
+        public function v_delete_web_domain( $args ) {
             global $hcpp;
             if ( ! isset( $args[0] ) || ! isset( $args[1] ) ) return $args;
             $user = preg_replace( '/[^a-zA-Z0-9._-]/', '', $args[0] );
