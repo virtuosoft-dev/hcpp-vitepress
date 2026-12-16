@@ -35,7 +35,7 @@ class VitePressSetup extends BaseSetup {
             ],
             "nodeJS_version" => [
                 "type" => "select",
-                "value" => "22",
+                "value" => "24",
                 "label" => "NodeJS Version",
                 "options" => self::NODE_LABELS,
             ],
