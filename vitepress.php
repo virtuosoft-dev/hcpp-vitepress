@@ -328,6 +328,24 @@ if ( ! class_exists( 'VitePress') ) {
         }
 
         /**
+         * Stop and delete the VitePress PM2 app when its domain is deleted.
+         * (nodeapp's shutdown_apps still parses the old "app-domain" naming, so
+         * apps named "vitepress | domain" would otherwise be left behind.)
+         */
+        public function v_delete_web_domain_backend( $args ) {
+            global $hcpp;
+            if ( ! isset( $args[0] ) || ! isset( $args[1] ) ) return $args;
+            $user = preg_replace( '/[^a-zA-Z0-9._-]/', '', $args[0] );
+            $domain = preg_replace( '/[^a-zA-Z0-9.-]/', '', $args[1] );
+            if ( $user == '' || $domain == '' ) return $args;
+            if ( ! is_dir( "/home/$user/web/$domain/nodeapp" ) ) return $args;
+            if ( ! $this->is_vitepress_domain( "/home/$user/conf/web/$domain" ) ) return $args;
+            $cmd = "pm2 delete 'vitepress | $domain' > /dev/null 2>&1; pm2 save --force > /dev/null 2>&1";
+            $hcpp->runuser( $user, $cmd );
+            return $args;
+        }
+
+        /**
          * Check daily for VitePress updates and install them.
          */
         public function nodeapp_autoupdate() {
