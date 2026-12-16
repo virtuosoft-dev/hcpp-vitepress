@@ -35,9 +35,14 @@ class VitePressSetup extends BaseSetup {
             ],
             "nodeJS_version" => [
                 "type" => "select",
-                "value" => "24",
+                "value" => "v24",
                 "label" => "NodeJS Version",
-                "options" => self::NODE_LABELS,
+                "options" => [
+                    "v18" => self::NODE_LABELS['18'],
+                    "v20" => self::NODE_LABELS['20'],
+                    "v22" => self::NODE_LABELS['22'],
+                    "v24" => self::NODE_LABELS['24'],
+                ],
             ],
         ],
         "database" => false,
@@ -66,7 +71,9 @@ class VitePressSetup extends BaseSetup {
             $version = ltrim(basename($dir), 'v');
             $major = strtok($version, '.');
             if ($major !== false && in_array($major, self::SUPPORTED_NODE_MAJORS, true)) {
-                $installed[$major] = self::NODE_LABELS[$major] ?? "v$major";
+                // Non-numeric option keys: Hestia's form template uses the key as the
+                // option value and compares it against "value" to pick the default.
+                $installed["v$major"] = self::NODE_LABELS[$major] ?? "v$major";
             }
         }
 
